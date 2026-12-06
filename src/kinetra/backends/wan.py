@@ -150,10 +150,10 @@ class WanModelRunner:
                 error="Wan generation exceeded its time limit.",
             )
 
-        except Exception as error:
+                except Exception as error:
             return VideoJob(
                 job_id=job_id,
                 status="failed",
                 error=str(error),
-  )
+            )
       
