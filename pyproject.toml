@@ -1,21 +1,15 @@
+
 [build-system]
 requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "kinetra-engine"
+name = "kinetra-video"
 version = "0.1.0"
-description = "Free and open-source local-first AI video generation engine"
+description = "Open-source, local-first AI video generation platform"
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "Apache-2.0" }
-
-dependencies = [
-    "fastapi",
-    "uvicorn[standard]",
-    "pydantic",
-    "torch",
-]
+dependencies = []
 
 [tool.setuptools.packages.find]
-include = ["kinetra*"]
+where = ["src"]
