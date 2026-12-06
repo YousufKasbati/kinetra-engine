@@ -13,11 +13,20 @@ class VideoRequest:
     aspect_ratio: str = "16:9"
 
     def validate(self):
-        if not self.prompt.strip():
+        if not isinstance(self.prompt, str) or not self.prompt.strip():
             raise ValueError("Video prompt cannot be empty.")
 
-        if self.duration_seconds <= 0:
-            raise ValueError("Duration must be positive.")
+        if (
+            isinstance(self.duration_seconds, bool)
+            or not isinstance(self.duration_seconds, int)
+            or self.duration_seconds <= 0
+        ):
+            raise ValueError("Duration must be a positive integer.")
+
+        if self.aspect_ratio not in ("16:9", "9:16"):
+            raise ValueError(
+                "Supported aspect ratios: 16:9 and 9:16."
+            )
 
 
 @dataclass
@@ -46,4 +55,3 @@ class VideoEngine:
     def generate(self, request: VideoRequest) -> VideoJob:
         request.validate()
         return self.backend.generate(request)
-  
