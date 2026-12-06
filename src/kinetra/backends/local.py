@@ -4,13 +4,14 @@
 from uuid import uuid4
 
 from ..engine import VideoBackend, VideoJob, VideoRequest
+from .wan import WanModelRunner
 
 
 class LocalVideoBackend(VideoBackend):
     """Connects Kinetra to a local AI video model."""
 
     def __init__(self, model_runner=None):
-        self.model_runner = model_runner
+        self.model_runner = model_runner or WanModelRunner()
 
     def generate(self, request: VideoRequest) -> VideoJob:
         request.validate()
@@ -23,4 +24,3 @@ class LocalVideoBackend(VideoBackend):
             )
 
         return self.model_runner.generate(request)
-      
